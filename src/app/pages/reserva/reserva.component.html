@@ -1,0 +1,63 @@
+<!-- reserva.component.html -->
+<h2>Cotización y Reserva</h2>
+
+<div class="formulario">
+  <label>Nombre completo</label>
+  <input [(ngModel)]="datos.nombreCompleto">
+
+  <label>Número de celular</label>
+  <input [(ngModel)]="datos.celular">
+
+  <label>¿Qué deseas?</label>
+  <select [(ngModel)]="datos.tipo" (change)="cambiarTipo()">
+    <option value="buso">Busos</option>
+    <option value="polo">Polos</option>
+  </select>
+
+  
+  <label>Tela / Opción</label>
+  <select [(ngModel)]="datos.opcion" (change)="calcular()">
+    <ng-container *ngIf="datos.tipo === 'buso'">
+      <option *ngFor="let o of opcionesBuso" [value]="o.valor">{{ o.label }}</option>
+    </ng-container>
+    <ng-container *ngIf="datos.tipo === 'polo'">
+      <option *ngFor="let o of opcionesPolo" [value]="o.valor">{{ o.label }}</option>
+    </ng-container>
+  </select>
+
+  <label>Cantidad total</label>
+  <input type="number" min="1" [(ngModel)]="datos.cantidad" (input)="calcular()">
+
+  <label>Detalle de tallas (S, M, L)</label>
+  <textarea [(ngModel)]="datos.tallas"
+    placeholder="Ej: 5 de talla S, 7 de talla M, 3 de talla L"></textarea>
+
+
+  <label>Especificaciones adicionales del diseño</label>
+  <textarea [(ngModel)]="datos.especificaciones"
+    placeholder="Describe colores, logos, texto, etc."></textarea>
+
+  <label>Sube tus diseños (máximo 2 imágenes)</label>
+  <input type="file" (change)="onArchivos($event)" multiple accept="image/*">
+
+  <div class="total">Costo total: <strong>S/ {{ total }}</strong></div>
+
+  <div class="pago">
+    <h3>Adelanto de pago</h3>
+    <p>Yapea al número: <strong>{{ numeroYape }}</strong></p>
+    <a class="btn-whatsapp" [href]="whatsappLink" target="_blank">
+      Comunicarse al WhatsApp y enviar captura del Yape
+    </a>
+  </div>
+
+  <div class="acciones">
+    <button (click)="registrar()" [disabled]="enviando">
+      {{ enviando ? 'Registrando...' : 'Registrar pedido' }}
+
+    </button>
+  </div>
+
+  <p class="ok" *ngIf="exito">
+    ¡Pedido registrado! No olvides enviar la captura del Yape por WhatsApp.
+  </p>
+</div>

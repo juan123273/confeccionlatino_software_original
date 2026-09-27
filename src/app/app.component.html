@@ -1,0 +1,15 @@
+<!-- src/app/app.component.html -->
+<nav class="menu oculto-impresion" *ngIf="user$ | async">
+  <span class="logo">LATINO</span>
+  <a routerLink="/inicio">Inicio</a>
+  <a routerLink="/busos-colegio">Busos de Colegio</a>
+  <a *ngIf="rol !== 'administrador'" routerLink="/reserva">Cotizar / Reservar</a>
+  <a *ngIf="rol !== 'administrador'" routerLink="/seguimiento">Seguimiento</a>
+  <a *ngIf="rol === 'administrador'" routerLink="/admin">Registros</a>
+  <a *ngIf="rol === 'administrador'" routerLink="/reporte">Reportes</a>
+  <button (click)="salir()">Salir</button>
+</nav>
+
+<main class="contenido">
+  <router-outlet></router-outlet>
+</main>

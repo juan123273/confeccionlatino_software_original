@@ -1,1 +1,203 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.scss */
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #1a3563 0%, #3176ee 100%);
+  min-height: 100vh;
+  color: #222;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(90deg, #0a1f44 0%, #1a3a6b 100%);
+  padding: 12px 24px;
+  color: #fff;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .3);
+
+  .logo { font-weight: bold; font-size: 20px; letter-spacing: 2px; }
+  a { color: #fff; text-decoration: none; font-size: 14px; }
+  a:hover { text-decoration: underline; color: #f39c12; }
+  button {
+    margin-left: auto;
+    background: #e53935; color: #fff; border: none;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  }
+}
+
+.contenido { padding: 24px; max-width: 1000px; margin: 0 auto; }
+.contenido > h2 { color: #fff; }
+
+/* ===== LOGIN Y REGISTRO ===== */
+.caja-auth {
+  max-width: 360px; margin: 60px auto;
+  background: linear-gradient(160deg, #16305c 0%, #0a1f44 100%);
+  padding: 28px; border-radius: 12px;
+  border: 1px solid #2a4d80;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+  display: flex; flex-direction: column;
+  color: #fff;
+
+  h2 { color: #fff; text-align: center; margin-bottom: 20px; }
+  label { color: #b8cce8; font-size: 13px; margin-top: 8px; }
+
+  input {
+    background: #102a52;
+    border: 1px solid #2a4d80;
+    color: #fff;
+    padding: 12px 14px;
+    margin: 6px 0 12px;
+    border-radius: 8px;
+
+    &::placeholder { color: #7d99bf; }
+    &:focus { outline: none; border-color: #f39c12; }
+  }
+
+  button {
+    background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%);
+    color: #fff; border: none; padding: 13px;
+    border-radius: 8px; cursor: pointer;
+    font-weight: bold; font-size: 15px; margin-top: 8px;
+
+    &:hover { background: linear-gradient(90deg, #e67e22 0%, #d35400 100%); }
+  }
+
+  .error { color: #ff6b6b; font-size: 14px; }
+  .ayuda { color: #f0a500; font-size: 12px; }
+  a { color: #f39c12; }
+  p { color: #b8cce8; text-align: center; font-size: 14px; }
+
+  .separador { color: #7d99bf; text-align: center; margin: 12px 0; }
+
+  .btn-google {
+    background: #fff;
+    color: #444;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+
+    &:hover { background: #f1f1f1; }
+    img { width: 20px; height: 20px; }
+  }
+}
+
+/* Campo con ícono */
+.campo-icono {
+  display: flex;
+  align-items: center;
+  background: #102a52;
+  border: 1px solid #2a4d80;
+  border-radius: 8px;
+  margin: 6px 0 4px;
+  padding: 0 12px;
+
+  .icono { font-size: 16px; margin-right: 8px; }
+
+  input {
+    background: transparent !important;
+    border: none !important;
+    flex: 1;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+    color: #fff;
+
+    &:focus { outline: none; }
+  }
+
+  &:focus-within { border-color: #f39c12; }
+}
+
+/* ===== PANELES DE INICIO ===== */
+.paneles {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 18px;
+  .panel {
+    background: linear-gradient(160deg, #16305c 0%, #0a1f44 100%);
+    border: 1px solid #2a4d80;
+    padding: 22px; border-radius: 12px; text-decoration: none;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+    transition: transform .15s;
+
+    h3 { color: #f39c12; }
+    p { color: #b8cce8; }
+  }
+  .panel:hover { transform: translateY(-4px); }
+}
+
+/* ===== RESTO (fondos blancos para legibilidad) ===== */
+.catalogo, .formulario, .tarjeta, .tarjeta-admin {
+  background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.catalogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; padding: 16px; background: transparent; box-shadow: none; }
+.producto { background: #fff; padding: 12px; border-radius: 10px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.producto img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
+.precio { color: #1a237e; font-weight: bold; }
+
+.formulario { padding: 24px; display: flex; flex-direction: column; }
+.formulario label { font-weight: 600; margin-top: 12px; font-size: 14px; }
+.formulario input, .formulario select, .formulario textarea {
+  padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px;
+}
+.total { margin: 16px 0; font-size: 20px; }
+.pago { background: #e8eaf6; padding: 16px; border-radius: 10px; margin: 12px 0; }
+.btn-whatsapp { display: inline-block; background: #25d366; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; margin-top: 8px; }
+.acciones { display: flex; gap: 12px; margin-top: 16px; }
+.acciones button { background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%); color: #fff; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; }
+.btn-seguimiento { background: #607d8b; color: #fff; padding: 12px 20px; border-radius: 8px; text-decoration: none; }
+.ok { color: #2e7d32; margin-top: 12px; font-weight: 600; }
+
+.tarjeta, .tarjeta-admin { padding: 18px; margin-bottom: 16px; }
+.linea-etapas, .avance { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.etapa { text-align: center; opacity: .4; }
+.etapa.activo { opacity: 1; color: #2e7d32; }
+.etapa .circulo {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; margin: 0 auto;
+}
+.avance button {
+  border: 2px solid #1a237e; background: #fff; color: #1a237e;
+  padding: 8px 14px; border-radius: 8px; cursor: pointer;
+}
+.avance button.activo { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+
+.resumen { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.tarjeta-resumen {
+  background: #1a237e; color: #fff; padding: 18px 24px; border-radius: 12px;
+  display: flex; flex-direction: column; min-width: 160px;
+}
+.tarjeta-resumen strong { font-size: 24px; margin-top: 6px; }
+.imagenes img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; margin-right: 8px; }
+.vacio { color: #666; padding: 20px; }
+
+
+/* ===== IMPRESIÓN ===== */
+@media print {
+  .menu,
+  .oculto-impresion {
+    display: none !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+  .solo-imprimir,
+  .solo-imprimir * {
+    visibility: visible;
+  }
+  .solo-imprimir {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+  .titulo-impresion {
+    display: block !important;
+    visibility: visible !important;
+    margin-bottom: 15px;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

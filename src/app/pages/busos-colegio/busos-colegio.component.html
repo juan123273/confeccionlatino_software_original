@@ -1,0 +1,76 @@
+<!-- busos-colegio.component.html -->
+<div class="cabecera-catalogo">
+  <h2>Catálogo de Uniformes</h2>
+  <button *ngIf="esAdmin" class="btn-agregar" (click)="abrirFormNuevo()">
+    ➕ Agregar colegio
+  </button>
+</div>
+
+<div *ngIf="productos.length === 0" class="vacio">
+  Aún no hay uniformes en el catálogo.
+</div>
+
+<div class="catalogo">
+  <div class="producto" *ngFor="let p of productos">
+
+    <h3>{{ p.nombre }}</h3>
+
+    <div class="item">
+      <img [src]="p.buzo" [alt]="'Buzo ' + p.nombre" *ngIf="p.buzo">
+      <p>Buzo</p>
+      <p class="precio">S/ {{ p.precioBuzo }}</p>
+    </div>
+
+    <div class="item">
+      <img [src]="p.uniformeMujer" [alt]="'Uniforme Mujer ' + p.nombre" *ngIf="p.uniformeMujer">
+      <p>Uniforme Mujer</p>
+      <p class="precio">S/ {{ p.precioMujer }}</p>
+    </div>
+
+    <div class="item">
+      <img [src]="p.uniformeVaron" [alt]="'Uniforme Varón ' + p.nombre" *ngIf="p.uniformeVaron">
+      <p>Uniforme Varón</p>
+      <p class="precio">S/ {{ p.precioVaron }}</p>
+    </div>
+
+    <!-- Botones solo para admin -->
+    <div class="acciones-catalogo" *ngIf="esAdmin">
+      <button class="btn-editar-cat" (click)="abrirFormEditar(p)">✏️ Editar</button>
+      <button class="btn-eliminar-cat" (click)="eliminar(p)">🗑️ Eliminar</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL: agregar/editar -->
+<div class="modal-fondo" *ngIf="mostrarForm">
+  <div class="modal-caja" (click)="$event.stopPropagation()">
+    <h3>{{ editandoId ? 'Editar colegio' : 'Agregar colegio' }}</h3>
+
+    <label>Nombre del colegio</label>
+    <input [(ngModel)]="form.nombre" placeholder="Ej: Agropecuario">
+
+    <label>Foto del Buzo</label>
+    <input type="file" accept="image/*" (change)="subirFoto($event, 'buzo')">
+    <img *ngIf="form.buzo" [src]="form.buzo" class="preview">
+    <label>Precio del Buzo (S/)</label>
+    <input type="number" [(ngModel)]="form.precioBuzo">
+
+    <label>Foto Uniforme Mujer</label>
+    <input type="file" accept="image/*" (change)="subirFoto($event, 'uniformeMujer')">
+    <img *ngIf="form.uniformeMujer" [src]="form.uniformeMujer" class="preview">
+    <label>Precio Uniforme Mujer (S/)</label>
+    <input type="number" [(ngModel)]="form.precioMujer">
+
+    <label>Foto Uniforme Varón</label>
+    <input type="file" accept="image/*" (change)="subirFoto($event, 'uniformeVaron')">
+    <img *ngIf="form.uniformeVaron" [src]="form.uniformeVaron" class="preview">
+    <label>Precio Uniforme Varón (S/)</label>
+    <input type="number" [(ngModel)]="form.precioVaron">
+
+    <div class="modal-botones">
+      <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()">Guardar</button>
+    </div>
+  </div>
+</div>
