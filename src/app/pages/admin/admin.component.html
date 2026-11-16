@@ -1,0 +1,32 @@
+
+<h2>Panel del Administrador</h2>
+
+<div class="resumen">
+  <div class="tarjeta-resumen">
+    <span>Total recaudado</span>
+    <strong>S/ {{ totalDinero }}</strong>
+  </div>
+  <div class="tarjeta-resumen">
+    <span>Polos pedidos</span>
+    <strong>{{ cantidadPolos }}</strong>
+  </div>
+</div>
+
+<h3>Registro de pedidos</h3>
+
+<div *ngFor="let p of pedidosFiltrados" class="tarjeta-admin">
+  <div class="datos">
+    <h4>{{ p.nombreCompleto }} — Cel: {{ p.celular }}</h4>
+    <p>{{ p.tipo }} / {{ p.opcion }} | Cantidad: {{ p.cantidad }} | Total: S/ {{ p.total }}</p>
+    <p>Tallas: {{ p.tallas }}</p>
+    <p>Entrega: {{ p.fecha }}</p>
+  </div>
+
+  <div class="avance">
+    <button *ngFor="let e of etapas"
+            [class.activo]="p[e]"
+            (click)="toggle(p, e)">
+      {{ e }} {{ p[e] ? '✔' : '' }}
+    </button>
+  </div>
+</div>
