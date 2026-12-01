@@ -1,4 +1,4 @@
-
+<!-- admin.component.html -->
 <h2>Panel del Administrador</h2>
 
 <div class="resumen">
@@ -10,23 +10,88 @@
     <span>Polos pedidos</span>
     <strong>{{ cantidadPolos }}</strong>
   </div>
+  <div class="tarjeta-resumen">
+    <span>Busos pedidos</span>
+    <strong>{{ cantidadBusos }}</strong>
+  </div>
+</div>
+
+<div class="barra-busqueda">
+  <input type="text" placeholder="Buscar cliente por nombre..." [(ngModel)]="textoBusqueda">
 </div>
 
 <h3>Registro de pedidos</h3>
 
-<div *ngFor="let p of pedidosFiltrados" class="tarjeta-admin">
+<div *ngIf="pedidosFiltrados.length === 0" class="vacio">
+  No se encontraron pedidos.
+</div>
+
+<div *ngFor="let p of pedidosFiltrados; trackBy: trackPorId" class="tarjeta-admin">
   <div class="datos">
     <h4>{{ p.nombreCompleto }} — Cel: {{ p.celular }}</h4>
-    <p>{{ p.tipo }} / {{ p.opcion }} | Cantidad: {{ p.cantidad }} | Total: S/ {{ p.total }}</p>
+    <p>{{ p.tipo | titlecase }} / {{ p.opcion }} | Cantidad: {{ p.cantidad }}
+       | Total: S/ {{ p.total }}</p>
     <p>Tallas: {{ p.tallas }}</p>
     <p>Entrega: {{ p.fecha }}</p>
+    <p>Especificaciones: {{ p.especificaciones }}</p>
+  </div>
+
+  <div class="imagenes" *ngIf="p.imagenes?.length">
+    <img *ngFor="let img of p.imagenes" [src]="img" alt="diseño"
+         (click)="ampliarImagen(img)" style="cursor: zoom-in;">
+  </div>
+
+  <div class="acciones-pedido">
+    <button class="btn-editar" (click)="abrirEdicion(p)">✏️ Editar pedido</button>
   </div>
 
   <div class="avance">
     <button *ngFor="let e of etapas"
             [class.activo]="p[e]"
+            [class.bloqueado]="!puedeModificar(p, e)"
             (click)="toggle(p, e)">
-      {{ e }} {{ p[e] ? '✔' : '' }}
+      {{ e | titlecase }} {{ p[e] ? '✔' : '' }}
     </button>
+  </div>
+
+  <p class="cerrado" *ngIf="estaBloqueadoPorTiempo(p)">
+    🔒 Pedido entregado y cerrado
+  </p>
+</div>
+
+<div class="modal-fondo" *ngIf="imagenGrande" (click)="cerrarImagen()">
+  <img [src]="imagenGrande" class="imagen-ampliada" alt="diseño ampliado">
+</div>
+
+<div class="modal-fondo" *ngIf="editando">
+  <div class="modal-caja" (click)="$event.stopPropagation()">
+    <h3>Editar pedido</h3>
+
+    <label>Tipo</label>
+    <select [(ngModel)]="form.tipo" (change)="cambiarTipoEdicion()">
+      <option value="buso">Buso</option>
+      <option value="polo">Polo</option>
+    </select>
+
+    <label>Tela / Opción</label>
+    <select [(ngModel)]="form.opcion">
+      <ng-container *ngIf="form.tipo === 'buso'">
+        <option *ngFor="let o of opcionesBuso" [value]="o.valor">{{ o.label }}</option>
+      </ng-container>
+      <ng-container *ngIf="form.tipo === 'polo'">
+        <option *ngFor="let o of opcionesPolo" [value]="o.valor">{{ o.label }}</option>
+      </ng-container>
+    </select>
+
+    <label>Tallas</label>
+    <input [(ngModel)]="form.tallas">
+
+    <label>Fecha de entrega</label>
+    <input type="date" [(ngModel)]="form.fecha">
+
+    <div class="modal-botones">
+      <button class="btn-cancelar" (click)="cancelarEdicion()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardarEdicion()">Guardar</button>
+    </div>
   </div>
 </div>
