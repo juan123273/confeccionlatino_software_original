@@ -1,0 +1,27 @@
+<h2>Catálogo de Uniformes</h2>
+
+<div class="catalogo">
+  <div class="producto" *ngFor="let p of productos">
+
+    <h3>{{ p.nombre }}</h3>
+
+    <div class="item">
+      <img [src]="p.buzo" [alt]="'Buzo ' + p.nombre">
+      <p>Buzo</p>
+      <p class="precio">S/ {{ p.precio }}</p>
+    </div>
+
+    <div class="item">
+      <img [src]="p.uniformeMujer" [alt]="'Uniforme Mujer ' + p.nombre">
+      <p>Uniforme Mujer</p>
+      <p class="precio">S/ {{ p.precio }}</p>
+    </div>
+
+    <div class="item">
+      <img [src]="p.uniformeVaron" [alt]="'Uniforme Varón ' + p.nombre">
+      <p>Uniforme Varón</p>
+      <p class="precio">S/ {{ p.precio }}</p>
+    </div>
+
+  </div>
+</div>
