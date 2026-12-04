@@ -2,25 +2,11 @@
 <div class="caja-auth">
   <h2>CONFECCIONES "LATINO"</h2>
   <h2>Iniciar sesión</h2>
-
-  <label for="correo">Correo</label>
-  <input id="correo" type="email" autocomplete="email"
-         placeholder="ejemplo@correo.com"
-         [(ngModel)]="email" (keyup.enter)="ingresar()">
-
-  <label for="clave">Contraseña</label>
-  <input id="clave" autocomplete="current-password"
-         [type]="mostrarPassword ? 'text' : 'password'"
-         [(ngModel)]="password" (keyup.enter)="ingresar()">
-  <button type="button" (click)="alternarPassword()">
-    {{ mostrarPassword ? 'Ocultar' : 'Mostrar' }} contraseña
-  </button>
-
+  <label>Correo</label>
+  <input type="email" [(ngModel)]="email">
+  <label>Contraseña</label>
+  <input type="password" [(ngModel)]="password">
   <p class="error" *ngIf="error">{{ error }}</p>
-
-  <button (click)="ingresar()" [disabled]="cargando">
-    {{ cargando ? 'Ingresando...' : 'Ingresar' }}
-  </button>
-
+  <button (click)="ingresar()">Ingresar</button>
   <p>¿No tienes cuenta? <a routerLink="/registro">Regístrate aquí</a></p>
 </div>
